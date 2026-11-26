@@ -1,0 +1,112 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "os",
+          "style": "diamond",
+          "leading_diamond": "\ue0b6",
+          "trailing_diamond": "\ue0b0",
+          "background": "#0891B2",
+          "foreground": "#FFFFFF",
+          "template": " {{ if .WSL }}WSL {{ end }}{{ .Icon }} "
+        },
+        {
+          "type": "session",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "background": "#2563EB",
+          "foreground": "#FFFFFF",
+          "template": " \uf2bd {{ .UserName }} "
+        },
+        {
+          "type": "path",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "background": "#4F46E5",
+          "foreground": "#FFFFFF",
+          "options": {
+            "style": "agnoster_short",
+            "max_depth": 3,
+            "folder_icon": "\uf07b",
+            "folder_separator_icon": " \ue0b1 "
+          },
+          "template": " \uf07b {{ .Path }} "
+        },
+        {
+          "type": "git",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "background": "#7C3AED",
+          "foreground": "#FFFFFF",
+          "template": " \ue725 {{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.Modified }}{{ end }}{{ if gt .Working.Added 0 }} \uf067 {{ .Working.Added }}{{ end }}{{ if gt .Working.Deleted 0 }} \uf068 {{ .Working.Deleted }}{{ end }} ",
+          "options": {
+            "branch_icon": "\ue725 ",
+            "fetch_status": true,
+            "fetch_upstream_icon": true
+          }
+        },
+        {
+          "type": "node",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "background": "#0D9488",
+          "foreground": "#FFFFFF",
+          "template": " \ue718 {{ .Full }} ",
+          "options": {
+            "fetch_package_manager": true
+          }
+        },
+        {
+          "type": "python",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "background": "#0284C7",
+          "foreground": "#FFFFFF",
+          "template": " \ue73c {{ .Full }} "
+        },
+        {
+          "type": "php",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "background": "#6D28D9",
+          "foreground": "#FFFFFF",
+          "template": " \ue73d {{ .Full }} "
+        },
+        {
+          "type": "status",
+          "style": "diamond",
+          "leading_diamond": "\ue0b0",
+          "trailing_diamond": "\ue0b4",
+          "background": "#06B6D4",
+          "foreground": "#FFFFFF",
+          "background_templates": [
+            "{{ if gt .Code 0 }}#E11D48{{ end }}"
+          ],
+          "template": " {{ if eq .Code 0 }}\uf00c{{ else }}\uf00d {{ .Code }}{{ end }} ",
+          "options": {
+            "always_enabled": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#22D3EE",
+          "template": "\u276f "
+        }
+      ]
+    }
+  ],
+  "final_space": true
+}
